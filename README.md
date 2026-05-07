@@ -1,44 +1,65 @@
 # 🚗 Car Resale Price Predictor
 
-An end-to-end Machine Learning project that predicts the resale price of used cars using a Random Forest model, with an interactive Streamlit web application.
+An end-to-end Machine Learning project that predicts the resale price of used cars using a Random Forest Regression model, deployed through an interactive Streamlit web application.
 
 ---
 
 ## 📌 Overview
 
 This project focuses on solving a real-world regression problem:
-**estimating the resale value of a car based on its features.**
 
-It demonstrates:
+**Estimating the resale value of a used car based on vehicle specifications and attributes.**
+
+The project demonstrates:
 
 * Data preprocessing
 * Feature engineering
-* Model training & evaluation
-* Deployment using a web interface
+* Machine Learning model training
+* Model evaluation
+* Web app deployment using Streamlit
 
 ---
 
 ## 🚀 Live Demo
 
-👉 *( your deployed link here )*
+👉 https://car-resale-price-prediction-n4ikg7vojipmhvunwpsou9.streamlit.app/
 
 ---
 
 ## 📊 Model Performance
 
-| Metric   | Train  | Test    |
-| -------- | ------ | ------- |
-| R² Score | 0.9344 | 0.9213  |
-| MAE (₹)  | 92,290 | 105,873 |
-| MAPE (%) | 12.14% | 14.14%  |
+### Random Forest Train Metrics
 
-> Note: These metrics describe the model performance from the original training run. The raw dataset used for training is not included in this repository, so the results cannot be reproduced from the current files alone.
+| Metric | Value |
+|---|---|
+| R² Score | 0.9357 |
+| MAE | ₹93,140 |
+| MAPE | 12.24% |
+
+### Random Forest Test Metrics
+
+| Metric | Value |
+|---|---|
+| R² Score | 0.9192 |
+| MAE | ₹101,902 |
+| MAPE | 13.72% |
+
+### Train vs Test Difference
+
+| Metric | Difference |
+|---|---|
+| R² Difference | 0.0165 |
+| MAE Difference | -₹8,762 |
+| MAPE Difference | -1.48% |
+
+> The small train-test gap indicates good generalization with low overfitting.
 
 ### 💡 Insights
 
-* Model explains **~92% of variance** in car prices
-* Average prediction error is **~14%**
-* Very small train-test gap → **good generalization (low overfitting)**
+* Model explains approximately **92% of variance** in used car prices
+* Average prediction error is around **13–14%**
+* Random Forest performed significantly better than baseline linear models
+* Low train-test gap suggests stable model performance
 
 ---
 
@@ -48,26 +69,26 @@ It demonstrates:
 1. Data Cleaning
 2. Train-Test Split
 3. Preprocessing
-   - Numerical → Scaling
-   - Categorical → Encoding
-4. Model Training (Random Forest)
-5. Evaluation
-6. Deployment (Streamlit)
+   - Numerical Features → Standard Scaling
+   - Categorical Features → Encoding
+4. Model Training (Random Forest Regression)
+5. Model Evaluation
+6. Deployment using Streamlit
 ```
 
 ---
 
 ## 🖥️ Web Application
 
-The project includes a Streamlit app where users can:
+The Streamlit application allows users to:
 
-* Input car details
-* Get instant price prediction
-* View structured input data
+* Enter vehicle details
+* Predict resale prices instantly
+* View structured input information
 
 ### 📸 Screenshot
 
-👉 *![alt text](<car price prediction.png>)*
+![Application Screenshot](car%20price%20prediction.png)
 
 ---
 
@@ -82,15 +103,15 @@ The project includes a Streamlit app where users can:
 └── car price prediction.png
 ```
 
-> Note: The raw dataset file is not included in this repo. The Streamlit app derives supported dropdown values from the saved preprocessor artifact.
+> Note: The raw dataset used during training is not included in this repository.
 
 ---
 
 ## ⚙️ Installation
 
 ```bash
-git clone https://github.com/masterhaji999-debug/car-resale-price-predictor.git
-cd car-resale-price-predictor
+git clone https://github.com/masterhaji999-debug/car-resale-price-prediction.git
+cd car-resale-price-prediction
 pip install -r requirements.txt
 ```
 
@@ -105,6 +126,8 @@ streamlit run app.py
 ---
 
 ## 🧾 Input Features
+
+The model uses the following input features:
 
 * car_name
 * vehicle_age
@@ -123,8 +146,10 @@ streamlit run app.py
 
 * Python
 * scikit-learn
-* pandas, numpy
-* matplotlib,seaborn
+* pandas
+* numpy
+* matplotlib
+* seaborn
 * Streamlit
 * joblib
 
@@ -132,51 +157,52 @@ streamlit run app.py
 
 ## ⚠️ Limitations
 
-* The model may occasionally produce **logically inconsistent predictions**
-  (e.g., an older car being priced higher than a newer one).
+* The model may occasionally produce predictions that do not fully align with real-world market expectations.
 
 * The model does not consider several real-world factors such as:
 
-  * Car condition (accidents, wear and tear)
-  * Location or city-based price variation
+  * Vehicle condition
+  * Accident history
   * Ownership history
-  * Specific car variant or trim level
+  * City/location-based price differences
+  * Specific variants or trim levels
 
-* The model can only handle **car names that were present in the training dataset**.
-  Predictions for unseen or new car models may be inaccurate or may fail due to encoding limitations.
+* The model can only handle car names present in the training dataset.
 
-* The Streamlit application restricts input to **available car names from the dataset**,
-  so users cannot enter new or unseen car models through the interface.
+* Predictions for completely unseen car models may be inaccurate due to encoding limitations.
 
-* The model is trained only on **historical dataset patterns**, and may not fully reflect current market trends or price fluctuations.
-
+* The application is trained on historical dataset patterns and may not fully reflect current market fluctuations.
 
 ---
 
 ## 🔮 Future Improvements
 
-* Try advanced models (XGBoost / LightGBM)
-* Add prediction confidence range
+* Experiment with advanced boosting models (XGBoost / LightGBM)
+* Add prediction confidence intervals
 * Improve feature engineering
-* Add explainability (SHAP)
-* Deploy to cloud
+* Add explainability using SHAP
+* Improve UI/UX design
+* Deploy using Docker or cloud services
 
 ---
 
 ## 📌 What I Learned
 
-* Building an end-to-end ML pipeline
-* Handling preprocessing with pipelines
-* Evaluating regression models properly
-* Deploying ML models using Streamlit
+* Building end-to-end Machine Learning pipelines
+* Handling preprocessing using Scikit-learn pipelines
+* Evaluating regression models effectively
+* Deploying ML applications using Streamlit
+* Integrating GitHub with cloud deployment platforms
 
 ---
 
 ## 👨‍💻 Author
 
 **Haji Ibrahim**  
-Aspiring Machine Learning Engineer  
+Aspiring Machine Learning Engineer
+
 GitHub: https://github.com/masterhaji999-debug
+
 ---
 
 ## ⭐ Support
