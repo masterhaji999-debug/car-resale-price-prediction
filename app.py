@@ -6,8 +6,8 @@ import pandas as pd
 st.set_page_config(page_title="Car Price Predictor", layout="wide")
 
 # Load model
-model = joblib.load('../car_price_model.joblib')
-preprocessor = joblib.load('../preprocessor.joblib')
+model = joblib.load('car_price_model.joblib')
+preprocessor = joblib.load('preprocessor.joblib')
 
 # Derive dropdown values from the preprocessor metadata
 try:
